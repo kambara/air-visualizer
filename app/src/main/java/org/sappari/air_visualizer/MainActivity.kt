@@ -64,6 +64,7 @@ class MainActivity : AppCompatActivity() {
 
         // Start, Stop button
         viewBinding.buttonStart.setOnClickListener {
+            if (!::camera.isInitialized) return@setOnClickListener
             when (backgroundCaptureState) {
                 BackgroundCaptureState.RELEASED -> {
                     setFocusFix()
